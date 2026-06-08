@@ -1,0 +1,585 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/global.css';
+
+const SERVICIOS = [
+  { icon: 'spa',                    titulo: 'Uñas',       desc: 'Manicura, pedicura, nail art y esmalte gel de larga duración.' },
+  { icon: 'face_retouching_natural', titulo: 'Facial',     desc: 'Limpiezas profundas, hidratación y peeling para una piel radiante.' },
+  { icon: 'self_improvement',        titulo: 'Relajación', desc: 'Masajes suecos, piedras calientes y reflexología para liberar tensiones.' },
+  { icon: 'healing',                 titulo: 'Corporal',   desc: 'Exfoliaciones, envolturas de barro y tratamientos anticelulíticos.' },
+  { icon: 'content_cut',             titulo: 'Depilación', desc: 'Depilación con cera e hilo para cejas, piernas, axilas y más.' },
+  { icon: 'brush',                   titulo: 'Maquillaje', desc: 'Maquillaje artístico y social para toda ocasión especial.' },
+];
+
+const ESPECIALISTAS = [
+  { inicial: 'M', logo: '/images/MARCELO%20BLANCO.png',               alt: 'Marcelo Ruiz',    rol: 'Masajista Especialista',  bio: 'Especializado en masajes terapéuticos y técnicas de relajación profunda para el bienestar del cuerpo.' },
+  { inicial: 'N', logo: '/images/NINFA%20BLANCO.png',                 alt: 'Ninfa Rodriguez', rol: 'Esteticista Profesional',  bio: 'Tratamientos faciales, corporales y técnicas de belleza de vanguardia para realzar tu belleza natural.' },
+  { inicial: 'D', logo: '/images/Recurso%205DIANA%20RUIZ%20LOGO2.png', alt: 'Diana Ruiz',     rol: 'Artista de Maquillaje',   bio: 'Maquillaje artístico y social de alta gama para quinceañeras, bodas y toda ocasión especial.' },
+];
+
+const EVENTOS = [
+  { img: '/landing/img/novias.jpg',   titulo: 'Novias',           desc: 'Tu día más especial merece el mejor look.' },
+  { img: '/landing/img/xv.jpg',       titulo: 'Quinceañeras',     desc: 'Un momento único que recordarás toda la vida.' },
+  { img: '/landing/img/bautizos.jpg', titulo: 'Bautizos',         desc: 'Celebra con elegancia y estilo.' },
+  { img: '/landing/img/gra.jpg',      titulo: 'Graduaciones',     desc: 'Luce espectacular en tu logro más importante.' },
+  { img: '/landing/img/bodas.jpg',    titulo: 'Bodas',            desc: 'Paquetes completos para novias y cortejo.' },
+  { img: '/landing/img/social.jpg',   titulo: 'Eventos Sociales', desc: 'Maquillaje y peinado para toda ocasión.' },
+];
+
+const VIDEOS = [
+  { src: '/landing/mp4/novia.mp4',    titulo: 'Look de Novia' },
+  { src: '/landing/mp4/tintes.mp4',   titulo: 'Tintes & Color' },
+  { src: '/landing/mp4/quince.mp4',   titulo: 'Quinceañeras' },
+  { src: '/landing/mp4/folklore.mp4', titulo: 'Maquillaje Folklore' },
+  { src: '/landing/mp4/ncorte.mp4',   titulo: 'Corte & Estilo' },
+  { src: '/landing/mp4/paquete.mp4',  titulo: 'Paquetes Especiales' },
+];
+
+const GALERIA = [
+  '/landing/img/portada.jpg',
+  '/landing/img/IMG_9865.PNG',
+  '/landing/img/img13.jpg',
+  '/landing/img/IMG_9867.PNG',
+  '/landing/img/IMG_8076.JPG.jpeg',
+  '/landing/img/novia2.jpg',
+  '/landing/img/barber.jpg',
+  '/landing/img/lmg6.jpg',
+  '/landing/img/mrt45.jpg',
+  '/landing/img/pasa.jpg',
+  '/landing/img/xv2.jpg',
+  '/landing/img/IMG_8973.JPG.jpeg',
+];
+
+const HORARIO = [
+  { dia: 'Lunes',     horas: '9:00 a.m. – 8:00 p.m.' },
+  { dia: 'Martes',    horas: '9:00 a.m. – 8:00 p.m.' },
+  { dia: 'Miércoles', horas: '9:00 a.m. – 8:00 p.m.' },
+  { dia: 'Jueves',    horas: '9:00 a.m. – 8:00 p.m.' },
+  { dia: 'Viernes',   horas: '9:00 a.m. – 8:00 p.m.' },
+  { dia: 'Sábado',    horas: '8:00 a.m. – 6:00 p.m.' },
+  { dia: 'Domingo',   horas: 'Cerrado', cerrado: true },
+];
+
+const VALORES = [
+  { icon: 'verified',          titulo: 'Calidad',        desc: 'Productos y técnicas de primera línea.' },
+  { icon: 'handshake',         titulo: 'Compromiso',      desc: 'Dedicación total a tu satisfacción.' },
+  { icon: 'lightbulb',         titulo: 'Innovación',      desc: 'A la vanguardia de las tendencias.' },
+  { icon: 'workspace_premium', titulo: 'Profesionalismo', desc: 'Equipo certificado y con experiencia.' },
+  { icon: 'favorite',          titulo: 'Personalización', desc: 'Cada servicio adaptado a ti.' },
+];
+
+const year = new Date().getFullYear();
+---
+
+<Layout title="Bienvenidos — Spa Marcelo Ruiz & Ninfa Rodriguez">
+  <div class="bg-spa-ivory dark:bg-spa-bg text-spa-on-light dark:text-spa-on-dark min-h-screen font-sans">
+
+    <!-- ── Navbar ── -->
+    <nav class="fixed top-0 inset-x-0 z-50 flex items-center justify-between px-6 md:px-10 h-[68px]
+                bg-white/90 dark:bg-spa-bg/90 backdrop-blur-xl
+                border-b border-spa-border dark:border-gold/10">
+      <!-- Logo -->
+      <a href="#" class="flex flex-col gap-0.5 shrink-0">
+        <img src="/images/MARCELO%20BLANCO.png" alt="Marcelo Ruiz"
+             class="h-[18px] brightness-0 dark:brightness-100" />
+        <img src="/images/NINFA%20BLANCO.png" alt="Ninfa Rodriguez"
+             class="h-[18px] brightness-0 dark:brightness-100" />
+      </a>
+
+      <!-- Nav links -->
+      <div class="hidden lg:flex items-center gap-6">
+        {[
+          { href: '#galeria',   label: 'Galería'   },
+          { href: '#servicios', label: 'Servicios' },
+          { href: '#eventos',   label: 'Eventos'   },
+          { href: '#nosotros',  label: 'Nosotros'  },
+          { href: '#contacto',  label: 'Contacto'  },
+        ].map(n => (
+          <a href={n.href}
+             class="font-sans text-[10px] uppercase tracking-[0.18em]
+                    text-spa-on-light-dim dark:text-spa-on-dark-dim
+                    hover:text-gold dark:hover:text-gold transition-colors">
+            {n.label}
+          </a>
+        ))}
+      </div>
+
+      <!-- Acciones derecha -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Redes sociales -->
+        <div class="hidden md:flex items-center gap-0.5 mr-1">
+          <a href="https://www.instagram.com/marceloruizoficial/" target="_blank" rel="noopener noreferrer"
+             title="Instagram"
+             class="p-1.5 text-spa-on-light-dim/40 dark:text-gold/30 hover:text-gold transition-colors">
+            <span class="material-symbols-outlined text-[16px]">photo_camera</span>
+          </a>
+          <a href="https://www.tiktok.com/@marceloruizoficial" target="_blank" rel="noopener noreferrer"
+             title="TikTok"
+             class="p-1.5 text-spa-on-light-dim/40 dark:text-gold/30 hover:text-gold transition-colors">
+            <span class="material-symbols-outlined text-[16px]">play_circle</span>
+          </a>
+          <a href="https://www.facebook.com/marceloninfaruiz/?locale=es_LA" target="_blank" rel="noopener noreferrer"
+             title="Facebook"
+             class="p-1.5 text-spa-on-light-dim/40 dark:text-gold/30 hover:text-gold transition-colors">
+            <span class="material-symbols-outlined text-[16px]">thumb_up</span>
+          </a>
+        </div>
+
+        <button data-theme-toggle
+                class="flex items-center gap-1.5 px-3 py-1.5 rounded-full
+                       border border-spa-border dark:border-gold/20
+                       text-spa-on-light-dim dark:text-gold/60
+                       hover:border-gold/50 transition-all
+                       font-sans text-[10px] uppercase tracking-widest">
+          <span class="material-symbols-outlined text-[14px]" data-theme-icon>dark_mode</span>
+          <span data-theme-label>Dark</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ── Hero ── -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden bg-[#0D0D0D]">
+      <video autoplay muted loop playsinline
+             class="absolute inset-0 w-full h-full object-cover opacity-35"
+             src="/images/LOGOS3.mp4"></video>
+      <div class="absolute inset-0 bg-gradient-to-b
+                  from-[#0D0D0D]/70 via-[#0D0D0D]/20 to-[#0D0D0D] pointer-events-none"></div>
+      <div class="absolute inset-0 pointer-events-none"
+           style="background: radial-gradient(ellipse at 50% 40%, rgba(201,164,101,0.09) 0%, transparent 65%)"></div>
+
+      <div class="relative z-10 text-center px-6 max-w-2xl mx-auto">
+        <p class="text-[10px] uppercase tracking-[0.45em] text-gold/50 mb-8">Bienvenidos al</p>
+
+        <div class="flex flex-col items-center gap-4 mb-6">
+          <img src="/images/MARCELO%20BLANCO.png" alt="Marcelo Ruiz"
+               class="h-11 drop-shadow-[0_2px_16px_rgba(232,193,127,0.5)]" />
+          <div class="flex items-center gap-4">
+            <span class="h-px w-14 bg-gold/25"></span>
+            <span class="text-gold/60 text-xs">✦</span>
+            <span class="h-px w-14 bg-gold/25"></span>
+          </div>
+          <img src="/images/NINFA%20BLANCO.png" alt="Ninfa Rodriguez"
+               class="h-11 drop-shadow-[0_2px_16px_rgba(232,193,127,0.5)]" />
+        </div>
+
+        <p class="font-sans text-[10px] uppercase tracking-[0.3em] text-gold/40 mb-4">
+          Belleza · Cosmética · Bienestar
+        </p>
+        <p class="font-serif italic text-white/50 text-lg leading-relaxed mb-12">
+          "Te ayudamos a brillar cada día"
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#contacto"
+             class="flex items-center gap-2 px-8 py-4 rounded-sm
+                    gold-gradient shimmer-btn text-[11px]
+                    uppercase tracking-[0.25em] font-semibold text-gold-text
+                    hover:brightness-110 transition-all">
+            <span class="material-symbols-outlined text-[16px]">calendar_month</span>
+            Reservar una cita
+          </a>
+          <a href="#galeria"
+             class="flex items-center gap-2 px-8 py-4 rounded-sm
+                    border border-gold/30 text-gold/70 text-[11px]
+                    uppercase tracking-[0.25em] font-semibold
+                    hover:border-gold/60 hover:text-gold transition-all">
+            Ver galería
+            <span class="material-symbols-outlined text-[16px]">keyboard_arrow_down</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 animate-bounce">
+        <span class="text-[10px] uppercase tracking-[0.3em] text-gold/30">Descubre</span>
+        <span class="material-symbols-outlined text-gold/30 text-[20px]">keyboard_arrow_down</span>
+      </div>
+    </section>
+
+    <!-- ── Galería ── -->
+    <section id="galeria" class="py-28 px-6 md:px-10 scroll-mt-[68px]">
+      <div class="max-w-6xl mx-auto">
+        <!-- Section title -->
+        <div class="text-center mb-16">
+          <p class="text-[10px] uppercase tracking-[0.35em] text-gold/60 dark:text-gold/50 mb-3">Nuestro trabajo</p>
+          <h2 class="font-serif text-4xl text-spa-on-light dark:text-spa-on-dark font-normal mb-5">Galería</h2>
+          <div class="flex items-center justify-center gap-4">
+            <span class="h-px w-16 bg-gold/20 dark:bg-gold/15"></span>
+            <span class="text-gold/40 dark:text-gold/30 text-xs">✦</span>
+            <span class="h-px w-16 bg-gold/20 dark:bg-gold/15"></span>
+          </div>
+        </div>
+
+        <div class="columns-2 md:columns-3 lg:columns-4 gap-3">
+          {GALERIA.map((src, i) => (
+            <div class="break-inside-avoid mb-3 overflow-hidden rounded-sm">
+              <img src={src} alt={`Galería ${i + 1}`}
+                   class="w-full hover:scale-105 transition-transform duration-700 block" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Videos ── -->
+    <section id="videos" class="py-28 px-6 md:px-10 bg-spa-border/30 dark:bg-spa-surface scroll-mt-[68px]">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+          <p class="text-[10px] uppercase tracking-[0.35em] text-gold/60 dark:text-gold/50 mb-3">En acción</p>
+          <h2 class="font-serif text-4xl text-spa-on-light dark:text-spa-on-dark font-normal mb-5">Nuestros Trabajos</h2>
+          <div class="flex items-center justify-center gap-4">
+            <span class="h-px w-16 bg-gold/20 dark:bg-gold/15"></span>
+            <span class="text-gold/40 dark:text-gold/30 text-xs">✦</span>
+            <span class="h-px w-16 bg-gold/20 dark:bg-gold/15"></span>
+          </div>
+        </div>
+        <p class="text-center text-xs text-spa-on-light-dim dark:text-spa-on-dark-dim/50 -mt-10 mb-12">
+          Pasa el cursor sobre cada video para reproducirlo
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          {VIDEOS.map(v => (
+            <div data-video-card
+                 class="relative overflow-hidden rounded-sm aspect-[9/16] cursor-pointer group">
+              <video src={v.src} muted loop playsinline
+                     class="absolute inset-0 w-full h-full object-cover"></video>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0D0D0D]/80 via-transparent to-transparent"></div>
+              <div class="absolute inset-0 flex items-center justify-center
+                          opacity-70 group-hover:opacity-0 transition-opacity duration-300">
+                <span class="material-symbols-outlined text-white/70 text-[44px]">play_circle</span>
+              </div>
+              <div class="absolute bottom-4 left-4 right-4">
+                <p class="font-sans text-[10px] uppercase tracking-widest text-white/90">{v.titulo}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Eventos Especiales ── -->
+    <section id="eventos" class="py-28 px-6 md:px-10 scroll-mt-[68px]">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-16">
+          <p class="text-[10px] uppercase tracking-[0.35em] text-gold/60 dark:text-gold/50 mb-3">Para tus momentos únicos</p>
+          <h2 class="font-serif text-4xl text-spa-on-light dark:text-spa-on-dark font-normal mb-5">Eventos Especiales</h2>
+          <div class="flex items-center justify-center gap-4">
+            <span class="h-px w-16 bg-gold/20 dark:bg-gold/15"></span>
+            <span class="text-gold/40 dark:text-gold/30 text-xs">✦</span>
+            <span class="h-px w-16 bg-gold/20 dark:bg-gold/15"></span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {EVENTOS.map(e => (
+            <div class="group relative overflow-hidden rounded-sm aspect-[4/5] cursor-pointer">
+              <img src={e.img} alt={e.titulo}
+                   class="absolute inset-0 w-full h-full object-cover
+                          group-hover:scale-110 transition-transform duration-700" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0D0D0D]/85 via-[#0D0D0D]/20 to-transparent"></div>
+              <div class="absolute bottom-0 left-0 right-0 p-5">
+                <h3 class="font-serif text-xl text-white mb-1">{e.titulo}</h3>
+                <p class="text-[10px] text-white/60 uppercase tracking-widest">{e.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Servicios ── -->
+    <section id="servicios" class="py-28 px-6 md:px-10 bg-spa-border/30 dark:bg-spa-surface scroll-mt-[68px]">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-16">
+          <p class="text-[10px] uppercase tracking-[0.35em] text-gold/60 dark:text-gold/50 mb-3">Todo lo que necesitas</p>
+          <h2 class="font-serif text-4xl text-spa-on-light dark:text-spa-on-dark font-normal mb-5">Nuestros Servicios</h2>
+          <div class="flex items-center justify-center gap-4">
+            <span class="h-px w-16 bg-gold/20 dark:bg-gold/15"></span>
+            <span class="text-gold/40 dark:text-gold/30 text-xs">✦</span>
+            <span class="h-px w-16 bg-gold/20 dark:bg-gold/15"></span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {SERVICIOS.map(s => (
+            <div class="bezel-card bg-white dark:bg-transparent rounded-sm p-6
+                        hover:border-gold/50 transition-all group shadow-sm dark:shadow-none">
+              <div class="w-10 h-10 rounded-sm bg-gold/10 flex items-center justify-center mb-5
+                          group-hover:bg-gold/15 transition-colors">
+                <span class="material-symbols-outlined text-gold text-[22px]">{s.icon}</span>
+              </div>
+              <h3 class="font-serif text-xl text-spa-on-light dark:text-spa-on-dark mb-2">{s.titulo}</h3>
+              <p class="text-sm text-spa-on-light-dim dark:text-spa-on-dark-dim/50 leading-relaxed">{s.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Especialistas ── -->
+    <section class="py-28 px-6 md:px-10">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-16">
+          <p class="text-[10px] uppercase tracking-[0.35em] text-gold/60 dark:text-gold/50 mb-3">Conoce a nuestro equipo</p>
+          <h2 class="font-serif text-4xl text-spa-on-light dark:text-spa-on-dark font-normal mb-5">Nuestros Especialistas</h2>
+          <div class="flex items-center justify-center gap-4">
+            <span class="h-px w-16 bg-gold/20 dark:bg-gold/15"></span>
+            <span class="text-gold/40 dark:text-gold/30 text-xs">✦</span>
+            <span class="h-px w-16 bg-gold/20 dark:bg-gold/15"></span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {ESPECIALISTAS.map(e => (
+            <div class="bezel-card bg-white dark:bg-transparent rounded-sm p-8 text-center
+                        hover:border-gold/50 transition-all group shadow-sm dark:shadow-none">
+              <div class="w-16 h-16 rounded-full gold-gradient flex items-center justify-center
+                          font-sans text-2xl font-bold text-gold-text mx-auto mb-6
+                          shadow-[0_0_20px_rgba(201,164,101,0.2)]">
+                {e.inicial}
+              </div>
+              <img src={e.logo} alt={e.alt}
+                   class="h-7 mx-auto mb-3 brightness-0 dark:brightness-100
+                          group-hover:drop-shadow-[0_0_8px_rgba(232,193,127,0.4)]
+                          dark:group-hover:brightness-100 transition-all" />
+              <p class="text-[10px] uppercase tracking-widest text-gold-mid dark:text-gold/40 mb-4">{e.rol}</p>
+              <p class="text-sm text-spa-on-light-dim dark:text-spa-on-dark-dim/50 leading-relaxed">{e.bio}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Nosotros ── -->
+    <section id="nosotros" class="py-28 px-6 md:px-10 scroll-mt-[68px]">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-16">
+          <p class="text-[10px] uppercase tracking-[0.35em] text-gold/60 dark:text-gold/50 mb-3">Quiénes somos</p>
+          <h2 class="font-serif text-4xl text-spa-on-light dark:text-spa-on-dark font-normal mb-5">Acerca de Nosotros</h2>
+          <div class="flex items-center justify-center gap-4">
+            <span class="h-px w-16 bg-gold/20 dark:bg-gold/15"></span>
+            <span class="text-gold/40 dark:text-gold/30 text-xs">✦</span>
+            <span class="h-px w-16 bg-gold/20 dark:bg-gold/15"></span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+          <div class="bezel-card bg-white dark:bg-transparent rounded-sm p-8 shadow-sm dark:shadow-none">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-sm bg-gold/10 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-gold text-[20px]">flag</span>
+              </div>
+              <h3 class="font-serif text-2xl text-spa-on-light dark:text-spa-on-dark font-normal">Misión</h3>
+            </div>
+            <p class="font-serif italic text-spa-on-light-dim dark:text-spa-on-dark-dim/70 leading-relaxed text-sm">
+              "Somos un spa dedicado a realzar la belleza y el estilo de nuestros clientes, brindando experiencias exclusivas de relajación y cuidado personal. Nos especializamos en tratamientos de estética, peluquería y bienestar, combinando elegancia, sofisticación y un servicio personalizado."
+            </p>
+          </div>
+          <div class="bezel-card bg-white dark:bg-transparent rounded-sm p-8 shadow-sm dark:shadow-none">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-sm bg-gold/10 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-gold text-[20px]">visibility</span>
+              </div>
+              <h3 class="font-serif text-2xl text-spa-on-light dark:text-spa-on-dark font-normal">Visión</h3>
+            </div>
+            <p class="font-serif italic text-spa-on-light-dim dark:text-spa-on-dark-dim/70 leading-relaxed text-sm">
+              "Ser el spa más prestigioso de La Paz, reconocido por nuestro estilo inigualable, la excelencia en cada servicio y la capacidad de transformar la belleza en una experiencia única. Aspiramos a ser un referente en estilismo y bienestar."
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+          {VALORES.map(v => (
+            <div class="bezel-card bg-white dark:bg-transparent rounded-sm p-5 text-center
+                        hover:border-gold/40 transition-all shadow-sm dark:shadow-none">
+              <span class="material-symbols-outlined text-gold text-[28px] mb-3 block">{v.icon}</span>
+              <p class="font-sans text-[11px] uppercase tracking-widest
+                         text-spa-on-light dark:text-spa-on-dark font-semibold mb-2">
+                {v.titulo}
+              </p>
+              <p class="text-[10px] text-spa-on-light-dim dark:text-spa-on-dark-dim/50 leading-relaxed">
+                {v.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Contacto & Horario ── -->
+    <section id="contacto" class="py-28 px-6 md:px-10 bg-spa-border/30 dark:bg-spa-surface scroll-mt-[68px]">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-16">
+          <p class="text-[10px] uppercase tracking-[0.35em] text-gold/60 dark:text-gold/50 mb-3">Encuéntranos</p>
+          <h2 class="font-serif text-4xl text-spa-on-light dark:text-spa-on-dark font-normal mb-5">Contacto & Horario</h2>
+          <div class="flex items-center justify-center gap-4">
+            <span class="h-px w-16 bg-gold/20 dark:bg-gold/15"></span>
+            <span class="text-gold/40 dark:text-gold/30 text-xs">✦</span>
+            <span class="h-px w-16 bg-gold/20 dark:bg-gold/15"></span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Horario -->
+          <div class="bezel-card bg-white dark:bg-transparent rounded-sm p-8 shadow-sm dark:shadow-none">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-10 h-10 rounded-sm bg-gold/10 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-gold text-[20px]">schedule</span>
+              </div>
+              <h3 class="font-serif text-2xl text-spa-on-light dark:text-spa-on-dark font-normal">
+                Horario de Atención
+              </h3>
+            </div>
+            <div class="space-y-3">
+              {HORARIO.map(h => (
+                <div class="flex items-center justify-between pb-3
+                            border-b border-spa-border dark:border-gold/10 last:border-0 last:pb-0">
+                  <span class="font-sans text-xs uppercase tracking-widest
+                               text-spa-on-light dark:text-spa-on-dark">
+                    {h.dia}
+                  </span>
+                  <span class={`font-sans text-xs ${h.cerrado ? 'text-red-400' : 'text-gold-mid dark:text-gold/60'}`}>
+                    {h.horas}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-5">
+            <!-- Dirección -->
+            <div class="bezel-card bg-white dark:bg-transparent rounded-sm p-6 shadow-sm dark:shadow-none">
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-sm bg-gold/10 flex items-center justify-center shrink-0 mt-0.5">
+                  <span class="material-symbols-outlined text-gold text-[18px]">location_on</span>
+                </div>
+                <div>
+                  <p class="font-sans text-[10px] uppercase tracking-widest
+                             text-spa-on-light-dim dark:text-spa-on-dark-dim mb-1">
+                    Dirección
+                  </p>
+                  <p class="font-sans text-sm text-spa-on-light dark:text-spa-on-dark">
+                    Aspiazu y 20 de Octubre
+                  </p>
+                  <p class="font-sans text-xs text-spa-on-light-dim dark:text-spa-on-dark-dim">
+                    La Paz, Bolivia
+                  </p>
+                  <a href="https://maps.app.goo.gl/rVyhezgw73NURxPX9"
+                     target="_blank" rel="noopener noreferrer"
+                     class="inline-flex items-center gap-1 mt-2
+                            font-sans text-[10px] uppercase tracking-widest
+                            text-gold-mid dark:text-gold/50 hover:text-gold transition-colors">
+                    <span class="material-symbols-outlined text-[12px]">open_in_new</span>
+                    Ver en mapa
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Redes sociales -->
+            <div class="bezel-card bg-white dark:bg-transparent rounded-sm p-6 shadow-sm dark:shadow-none">
+              <p class="font-sans text-[10px] uppercase tracking-widest
+                         text-spa-on-light-dim dark:text-spa-on-dark-dim mb-4">
+                Síguenos en redes sociales
+              </p>
+              <div class="flex flex-col gap-3">
+                {[
+                  { href: 'https://www.instagram.com/marceloruizoficial/', icon: 'photo_camera', label: '@marceloruizoficial', red: 'Instagram' },
+                  { href: 'https://www.tiktok.com/@marceloruizoficial',    icon: 'play_circle',  label: '@marceloruizoficial', red: 'TikTok'    },
+                  { href: 'https://www.facebook.com/marceloninfaruiz/?locale=es_LA', icon: 'thumb_up', label: 'Marcelo & Ninfa Ruiz', red: 'Facebook' },
+                ].map(r => (
+                  <a href={r.href} target="_blank" rel="noopener noreferrer"
+                     class="flex items-center gap-3 group">
+                    <div class="w-8 h-8 rounded-sm bg-gold/10 flex items-center justify-center
+                                group-hover:bg-gold/20 transition-colors shrink-0">
+                      <span class="material-symbols-outlined text-gold text-[16px]">{r.icon}</span>
+                    </div>
+                    <div>
+                      <p class="font-sans text-[9px] uppercase tracking-widest
+                                 text-spa-on-light-dim dark:text-spa-on-dark-dim">
+                        {r.red}
+                      </p>
+                      <p class="font-sans text-xs text-spa-on-light dark:text-spa-on-dark
+                                 group-hover:text-gold transition-colors">
+                        {r.label}
+                      </p>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CTA ── -->
+    <section class="py-36 px-6 text-center relative overflow-hidden">
+      <div class="absolute inset-0 pointer-events-none"
+           style="background: radial-gradient(ellipse at 50% 50%, rgba(201,164,101,0.07) 0%, transparent 65%)"></div>
+      <div class="relative z-10 max-w-lg mx-auto">
+        <p class="text-[10px] uppercase tracking-[0.4em] text-gold/60 dark:text-gold/50 mb-5">
+          Tu momento de bienestar
+        </p>
+        <h2 class="font-serif text-5xl text-spa-on-light dark:text-spa-on-dark font-normal mb-5 leading-tight">
+          Reserva tu cita <span class="gold-gradient-text italic">hoy</span>
+        </h2>
+        <p class="text-sm text-spa-on-light-dim dark:text-spa-on-dark-dim/50 leading-relaxed mb-12 max-w-sm mx-auto">
+          Elige tu especialista, selecciona el servicio que deseas y reserva en minutos desde tu portal de cliente.
+        </p>
+        <a href="#contacto"
+           class="inline-flex items-center gap-2 px-10 py-4 rounded-sm
+                  gold-gradient shimmer-btn text-[11px]
+                  uppercase tracking-[0.25em] font-semibold text-gold-text
+                  hover:brightness-110 transition-all
+                  shadow-[0_4px_24px_rgba(201,164,101,0.25)]">
+          <span class="material-symbols-outlined text-[16px]">event_available</span>
+          Comenzar ahora
+        </a>
+      </div>
+    </section>
+
+    <!-- ── Footer ── -->
+    <footer class="bg-spa-border/40 dark:bg-spa-surface border-t border-spa-border dark:border-gold/10 py-10 px-6 md:px-10">
+      <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div class="flex flex-col gap-2.5">
+          <img src="/images/MARCELO%20BLANCO.png" alt="Marcelo Ruiz"
+               class="h-6 brightness-0 dark:brightness-100" />
+          <img src="/images/NINFA%20BLANCO.png" alt="Ninfa Rodriguez"
+               class="h-6 brightness-0 dark:brightness-100" />
+          <img src="/images/Recurso%205DIANA%20RUIZ%20LOGO2.png" alt="Diana Ruiz"
+               class="h-5 brightness-0 dark:brightness-100" />
+          <p class="text-[9px] text-spa-on-light-dim/40 dark:text-gold/20 uppercase tracking-widest mt-1">
+            Aspiazu y 20 de Octubre · La Paz, Bolivia
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          {[
+            { href: 'https://www.instagram.com/marceloruizoficial/', icon: 'photo_camera', label: 'Instagram' },
+            { href: 'https://www.tiktok.com/@marceloruizoficial',    icon: 'play_circle',  label: 'TikTok'    },
+            { href: 'https://www.facebook.com/marceloninfaruiz/?locale=es_LA', icon: 'thumb_up', label: 'Facebook' },
+          ].map(r => (
+            <a href={r.href} target="_blank" rel="noopener noreferrer"
+               title={r.label}
+               class="w-9 h-9 border border-spa-border dark:border-gold/20 rounded-sm
+                      flex items-center justify-center
+                      text-spa-on-light-dim dark:text-gold/40
+                      hover:border-gold/50 hover:text-gold dark:hover:text-gold transition-all">
+              <span class="material-symbols-outlined text-[16px]">{r.icon}</span>
+            </a>
+          ))}
+        </div>
+
+        <div class="text-right">
+          <p class="text-[10px] text-spa-on-light-dim/40 dark:text-gold/25 uppercase tracking-widest">
+            © {year} Spa Marcelo Ruiz &amp; Ninfa Rodriguez
+          </p>
+          <p class="text-[10px] text-spa-on-light-dim/30 dark:text-spa-on-dark-dim/25 mt-1 tracking-wider">
+            Todos los derechos reservados
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+</Layout>
